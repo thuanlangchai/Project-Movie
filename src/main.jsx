@@ -1,9 +1,15 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "./index.css"; // tailwind or custom
 import "./styles/global.css";
 
 createRoot(document.getElementById("root")).render(
-  <React.StrictMode><App /></React.StrictMode>
+    <React.StrictMode>
+        <BrowserRouter basename="/Project-Movie">
+            <App />
+        </BrowserRouter>
+    </React.StrictMode>
 );
+
