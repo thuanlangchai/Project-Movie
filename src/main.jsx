@@ -7,7 +7,7 @@ import "./styles/global.css";
 
 createRoot(document.getElementById("root")).render(
     <React.StrictMode>
-        <BrowserRouter basename="/Project-Movie">
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
             <App />
         </BrowserRouter>
     </React.StrictMode>

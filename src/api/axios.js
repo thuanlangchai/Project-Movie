@@ -2,7 +2,10 @@ import axios from "axios";
 import { getToken } from "./token";
 
 const api = axios.create({
-  baseURL: "https://eae3bdd6feaf.ngrok-free.app/api/auth",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "https://2d8c96454787.ngrok-free.app/api/auth",
+  headers: {
+    'ngrok-skip-browser-warning': 'true'
+  }
 });
 
 api.interceptors.request.use((config) => {

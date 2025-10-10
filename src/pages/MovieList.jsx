@@ -13,12 +13,12 @@ function MovieList({ searchQuery }) {
         let res;
         if (searchQuery && searchQuery.trim() !== "") {
           // 🔍 Tìm kiếm
-          res = await api.get(`/auth/SearchMovies?q=${searchQuery}`);
+          res = await api.post(`/SearchMovies?q=${searchQuery}`);
           setMovies(res.data.content || res.data); // tùy API trả về
           setTotalPages(1);
         } else {
           // 📄 Lấy tất cả phim có phân trang
-          res = await api.get(`/auth/GetAllMovies?page=${page}&size=12`);
+          res = await api.get(`/GetAllMovies?page=${page}&size=12`);
           setMovies(res.data.content || res.data);
           setTotalPages(res.data.totalPages || 1);
         }

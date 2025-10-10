@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AdminMovies from "./pages/AdminMovies";
@@ -13,7 +13,7 @@ function PrivateRoute({ children }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <>
       <Navbar />
       <div className="app-bg">
         <Routes>
@@ -27,6 +27,6 @@ export default function App() {
           .app-bg{min-height:100vh;background:radial-gradient(1200px 600px at 20% -10%,rgba(220,38,38,.12),transparent),radial-gradient(1000px 500px at 90% 10%,rgba(59,130,246,.12),transparent),linear-gradient(180deg,#0b1220,#020617)}
         `}</style>
       </div>
-    </BrowserRouter>
+    </>
   );
 }

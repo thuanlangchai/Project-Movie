@@ -21,8 +21,10 @@ export default function Movies() {
       } else {
         res = await api.get(`/GetAllMovies?page=${pageNum}`);
       }
-      setMovies(res.data.content || res.data);
-      setTotalPages(res.data.totalPages || 1);
+      const data = res?.data ?? {};
+      const list = Array.isArray(data) ? data : (Array.isArray(data.content) ? data.content : []);
+      setMovies(list);
+      setTotalPages(Number.isFinite(data.totalPages) ? data.totalPages : 1);
     } catch (err) {
       console.error("Lỗi khi tải phim:", err);
     } finally {
